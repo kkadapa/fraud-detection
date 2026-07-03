@@ -165,23 +165,6 @@ git push -u origin main
 (Create the empty repo on github.com first, or use `gh repo create
 fraud-detection --public --source=. --push` if you have the GitHub CLI.)
 
-## Talking points for interviews
-- *"I split 80/20 with stratification because the fraud class is under
-  0.2% of the data — a naive random split risks near-zero positives in
-  the test set."*
-- *"I compared Logistic Regression as an interpretable baseline against
-  Random Forest and XGBoost, since tree ensembles typically win on
-  tabular data with nonlinear feature interactions."*
-- *"I used PR-AUC rather than accuracy as the primary metric, because
-  accuracy is misleading under 99.8% class imbalance."*
-- *"For imbalance, I compared algorithm-level reweighting (`class_weight`)
-  against data-level resampling (SMOTE), and I made sure SMOTE was only
-  applied to the training fold to avoid data leakage."*
-- *"In production, model choice depends on the deployment constraint: I'd
-  pick the model that hits a target recall at an acceptable false-positive
-  rate — chosen by picking an operating point on the precision-recall
-  curve — not just the model with the best single aggregate metric."*
-
 ## Extending this project (good "what would you do next" answers)
 - Threshold tuning: pick the decision threshold that hits a target
   recall/precision rather than defaulting to 0.5.
